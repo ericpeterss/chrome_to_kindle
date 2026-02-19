@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Save to Kindle – Settings</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      color: #1a1a1a;
+      background: #f5f5f5;
+      padding: 0;
+    }
+
+    .page {
+      max-width: 520px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .page-header {
+      padding: 20px 24px 18px;
+      background: #e0863e;
+      color: white;
+    }
+
+    .page-header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .page-body {
+      padding: 24px;
+    }
+
+    section {
+      margin-bottom: 28px;
+    }
+
+    section h2 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #666;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 5px;
+      font-size: 13px;
+    }
+
+    input[type="email"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 13px;
+      transition: border-color 0.15s;
+    }
+
+    input[type="email"]:focus {
+      outline: none;
+      border-color: #e0863e;
+      box-shadow: 0 0 0 2px rgba(224,134,62,0.15);
+    }
+
+    .hint {
+      margin-top: 5px;
+      font-size: 11px;
+      color: #888;
+      line-height: 1.5;
+    }
+
+    .hint a { color: #e0863e; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary {
+      background: #e0863e;
+      color: white;
+    }
+
+    .btn-primary:hover { background: #c96e25; }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+
+    .btn-secondary:hover { background: #e0e0e0; }
+
+    .btn-danger {
+      background: #fee;
+      color: #c62828;
+      border: 1px solid #f5c6c6;
+    }
+
+    .btn-danger:hover { background: #fcc; }
+
+    .account-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #f5f5f5;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .account-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e0863e;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .account-details {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .account-email {
+      font-weight: 500;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .account-status {
+      font-size: 11px;
+      color: #4caf50;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .save-feedback {
+      display: inline-block;
+      margin-left: 10px;
+      font-size: 12px;
+      color: #4caf50;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .save-feedback.visible { opacity: 1; }
+
+    .alert {
+      padding: 10px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .alert-error {
+      background: #ffebee;
+      color: #c62828;
+      border: 1px solid #ef9a9a;
+    }
+
+    .alert-success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #a5d6a7;
+    }
+
+    .setup-steps {
+      background: #fff8f0;
+      border: 1px solid #f0d090;
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 12px;
+      color: #5a4000;
+      line-height: 1.7;
+    }
+
+    .setup-steps ol {
+      padding-left: 16px;
+    }
+
+    .setup-steps code {
+      background: rgba(0,0,0,0.08);
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="page-header">
+      <h1>📖 Save to Kindle — Settings</h1>
+    </div>
+    <div class="page-body">
+
+      <!-- Kindle Email -->
+      <section>
+        <h2>Kindle Email Address</h2>
+        <div class="field">
+          <label for="kindle-email">Send-to-Kindle email</label>
+          <input type="email" id="kindle-email" placeholder="yourname@kindle.com"/>
+          <p class="hint">
+            Find yours at <a href="https://www.amazon.com/hz/mycd/myx#/home/settings/payment" target="_blank">amazon.com → Manage Your Content → Preferences → Personal Document Settings</a>.
+            Also add your Gmail address as an approved sender there.
+          </p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="save-email-btn">Save Email</button>
+          <span class="save-feedback" id="email-saved">✓ Saved</span>
+        </div>
+        <div id="email-error" class="alert alert-error" style="display:none; margin-top:10px;"></div>
+      </section>
+
+      <!-- Google Account -->
+      <section>
+        <h2>Gmail Account (for Sending)</h2>
+
+        <div id="account-connected" style="display:none">
+          <div class="account-info">
+            <div class="account-avatar" id="account-avatar">?</div>
+            <div class="account-details">
+              <div class="account-email" id="account-email-display">—</div>
+              <div class="account-status">✓ Connected</div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-danger" id="disconnect-btn">Disconnect Account</button>
+          </div>
+        </div>
+
+        <div id="account-disconnected">
+          <p style="font-size:12px; color:#555; margin-bottom:10px;">
+            Connect your Google account to allow the extension to send emails via Gmail.
+            Only the <code>gmail.send</code> scope is requested — the extension cannot read your email.
+          </p>
+          <button class="btn btn-primary" id="connect-btn">Connect Google Account</button>
+          <div id="auth-error" class="alert alert-error" style="display:none; margin-top:10px;"></div>
+        </div>
+      </section>
+
+      <!-- OAuth Setup Info -->
+      <section>
+        <h2>Setup Required</h2>
+        <div class="setup-steps">
+          <p><strong>Before using the extension, configure your OAuth Client ID:</strong></p>
+          <ol>
+            <li>Go to <strong>Google Cloud Console</strong> → Create a project</li>
+            <li>Enable the <strong>Gmail API</strong></li>
+            <li>Create an <strong>OAuth 2.0 Client ID</strong> for a <em>Chrome Extension</em>, using this extension's ID</li>
+            <li>Copy the Client ID and paste it into <code>manifest.json</code> under <code>"oauth2" → "client_id"</code></li>
+            <li>Reload the extension</li>
+          </ol>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

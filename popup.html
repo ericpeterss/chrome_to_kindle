@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Save to Kindle</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 300px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      color: #1a1a1a;
+      background: #fff;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid #e8e8e8;
+      background: #f9f9f9;
+    }
+
+    header h1 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #111;
+    }
+
+    header .kindle-icon {
+      font-size: 20px;
+    }
+
+    .settings-link {
+      margin-left: auto;
+      font-size: 18px;
+      cursor: pointer;
+      color: #666;
+      text-decoration: none;
+      line-height: 1;
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    .settings-link:hover { color: #333; background: #eee; }
+
+    main {
+      padding: 16px;
+    }
+
+    .article-preview {
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      background: #f5f5f5;
+      border-radius: 6px;
+      border-left: 3px solid #e0863e;
+    }
+
+    .article-title {
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #111;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .article-site {
+      font-size: 11px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    .kindle-email-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .kindle-email-row .email-value {
+      font-weight: 500;
+      color: #333;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .no-email-warning {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #fff8f0;
+      border: 1px solid #f0c080;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: #7a5200;
+    }
+
+    #send-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px;
+      background: #e0863e;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    #send-btn:hover:not(:disabled) { background: #c96e25; }
+    #send-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+    #send-btn .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .status-message {
+      margin-top: 12px;
+      padding: 8px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      text-align: center;
+      display: none;
+    }
+
+    .status-message.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #a5d6a7;
+      display: block;
+    }
+
+    .status-message.error {
+      background: #ffebee;
+      color: #c62828;
+      border: 1px solid #ef9a9a;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="kindle-icon">📖</span>
+    <h1>Save to Kindle</h1>
+    <button class="settings-link" id="open-options" title="Settings">⚙️</button>
+  </header>
+
+  <main>
+    <div id="article-preview" class="article-preview" style="display:none">
+      <div class="article-title" id="article-title-text">Loading…</div>
+      <div class="article-site" id="article-site-text"></div>
+    </div>
+
+    <div id="no-email-warning" class="no-email-warning" style="display:none">
+      ⚠️ No Kindle email set. <a href="#" id="open-options-inline">Open Settings</a>.
+    </div>
+
+    <div id="kindle-email-row" class="kindle-email-row" style="display:none">
+      <span>→</span>
+      <span class="email-value" id="kindle-email-display"></span>
+    </div>
+
+    <button id="send-btn" disabled>
+      <span class="spinner" id="spinner"></span>
+      <span id="btn-label">Send to Kindle</span>
+    </button>
+
+    <div class="status-message" id="status-message"></div>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
