@@ -28,7 +28,8 @@ async function handleSendToKindle(articleData) {
 
 function sanitizeFilename(title) {
   return (title || 'article')
-    .replace(/[^a-zA-Z0-9\s\-_]/g, '')
-    .replace(/\s+/g, '_')
-    .slice(0, 80) || 'article';
+    .replace(/[\/\\:*?"<>|]/g, '')   // remove filesystem-invalid chars
+    .replace(/\s+/g, '_')            // spaces → underscore
+    .replace(/^\.+/, '')             // no leading dots
+    .slice(0, 100) || 'article';
 }
